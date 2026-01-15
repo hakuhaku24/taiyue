@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台越小吃店 - 台灣味的越南小吃 | Google 4.9 顆星</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        
+        .pixel-font {
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Pixel Art Style */
+        .pixel-border {
+            border: 4px solid #2D3748;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+        
+        .pixel-shadow {
+            box-shadow: 
+                8px 8px 0px #2D3748,
+                4px 4px 0px #2D3748;
+        }
+        
+        .pixel-button {
+            border: 4px solid #2D3748;
+            box-shadow: 
+                6px 6px 0px #2D3748;
+            transition: all 0.1s ease;
+            image-rendering: pixelated;
+        }
+        
+        .pixel-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 
+                4px 4px 0px #2D3748;
+        }
+        
+        .pixel-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 
+                2px 2px 0px #2D3748;
+        }
+        
+        /* Pixel Art Card */
+        .pixel-card {
+            border: 4px solid #2D3748;
+            background: white;
+            box-shadow: 
+                8px 8px 0px #2D3748;
+            transition: all 0.2s ease;
+        }
+        
+        .pixel-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 
+                12px 12px 0px #2D3748;
+        }
+        
+        /* Pixel Art Star */
+        .pixel-star {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #FFC107;
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%,
+                79% 91%, 50% 70%, 21% 91%, 32% 57%,
+                2% 35%, 39% 35%
+            );
+            image-rendering: pixelated;
+        }
+        
+        /* Animated Pixel Background */
+        @keyframes pixelMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .pixel-bg {
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(45, 55, 72, 0.03) 20px,
+                    rgba(45, 55, 72, 0.03) 21px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(45, 55, 72, 0.03) 20px,
+                    rgba(45, 55, 72, 0.03) 21px
+                );
+        }
+        
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #D32F2F 0%, #FFC107 50%, #D32F2F 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Pixel Art Food Icons */
+        .pixel-icon {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+        
+        /* Smooth Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        /* Pixel Grid Pattern */
+        .pixel-grid {
+            background-image: 
+                linear-gradient(#2D3748 1px, transparent 1px),
+                linear-gradient(90deg, #2D3748 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-[#2D3748] pixel-bg">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass pixel-border-b-4" style="border-bottom: 4px solid #2D3748;">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-[#D32F2F] pixel-border flex items-center justify-center">
+                        <span class="pixel-font text-xs text-white">台</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-black text-[#2D3748]">台越小吃店</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#features" class="text-[#2D3748] hover:text-[#D32F2F] transition-colors font-medium">特色</a>
+                    <a href="#menu" class="text-[#2D3748] hover:text-[#D32F2F] transition-colors font-medium">菜單</a>
+                    <a href="#contact" class="text-[#2D3748] hover:text-[#D32F2F] transition-colors font-medium">聯絡</a>
+                    <a href="#contact" class="pixel-button bg-[#D32F2F] text-white px-6 py-2 font-bold text-sm">
+                        立即訂購
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-[#2D3748] text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 sm:pt-32 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+        <div class="pixel-grid absolute inset-0"></div>
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="text-center animate-fadeInUp">
+                <!-- Rating Badge -->
+                <div class="inline-flex items-center justify-center mb-6 pixel-card px-6 py-3">
+                    <div class="flex items-center mr-3">
+                        <span class="pixel-star mr-1"></span>
+                        <span class="pixel-star mr-1"></span>
+                        <span class="pixel-star mr-1"></span>
+                        <span class="pixel-star mr-1"></span>
+                        <span class="pixel-star"></span>
+                    </div>
+                    <span class="text-[#2D3748] font-black text-sm sm:text-base">Google 4.9 顆星</span>
+                </div>
+                
+                <!-- Main Headline -->
+                <h2 class="text-4xl sm:text-6xl md:text-7xl font-black text-[#2D3748] mb-6 leading-tight">
+                    台灣味的<br class="sm:hidden">越南小吃
+                </h2>
+                
+                <p class="text-xl sm:text-2xl md:text-3xl text-[#2D3748] mb-4 font-bold">
+                    從早到晚都想吃
+                </p>
+                
+                <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                    專為學生、上班族打造，融合台灣與越南的經典美味<br class="hidden sm:block">
+                    每一口都是家的味道，每一餐都是滿滿的幸福感
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="#menu" class="pixel-button bg-[#D32F2F] text-white px-8 py-4 font-black text-lg w-full sm:w-auto">
+                        探索菜單
+                    </a>
+                    <a href="tel:0979737591" class="pixel-button bg-[#FFC107] text-[#2D3748] px-8 py-4 font-black text-lg w-full sm:w-auto">
+                        <i class="fas fa-phone mr-2"></i>0979 737 591
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mx-auto">
+                    <div class="pixel-card p-4 sm:p-6">
+                        <div class="text-2xl sm:text-3xl font-black text-[#D32F2F] mb-2">4.9</div>
+                        <div class="text-xs sm:text-sm text-[#2D3748] font-medium">Google評價</div>
+                    </div>
+                    <div class="pixel-card p-4 sm:p-6">
+                        <div class="text-2xl sm:text-3xl font-black text-[#D32F2F] mb-2">07:00</div>
+                        <div class="text-xs sm:text-sm text-[#2D3748] font-medium">每日開門</div>
+                    </div>
+                    <div class="pixel-card p-4 sm:p-6">
+                        <div class="text-2xl sm:text-3xl font-black text-[#D32F2F] mb-2">19:00</div>
+                        <div class="text-xs sm:text-sm text-[#2D3748] font-medium">打烊時間</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#2D3748] mb-4">
+                    不只好吃，我們還
+                </h2>
+                <div class="w-24 h-1 bg-[#D32F2F] mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Feature 1 -->
+                <div class="pixel-card p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-[#FFC107] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-star text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">份量大滿足</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        可以做個企劃，就是有一天要讓自己的胃滿足，大滿足，所以今天的企劃就是，越餐吃到飽
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="pixel-card p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-[#D32F2F] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-leaf text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">真材實料</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        堅持選用最新鮮、最優質的食材，不添加人工調味料，讓您品嚐到最純粹的原味
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="pixel-card p-6 sm:p-8 text-center sm:col-span-2 lg:col-span-1">
+                    <div class="w-16 h-16 bg-[#FFC107] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-clock text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">從早到晚</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        週一至週日每天早上七點開門，無論是早餐、午餐、晚餐，隨時滿足您的味蕾
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="pixel-card p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-[#D32F2F] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-users text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">彷彿20年前的價格</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        價格親民，無情凍漲，讓人懷疑老闆娘，真的有賺錢嗎？
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="pixel-card p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-[#FFC107] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-utensils text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">台越融合</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        完美融合台灣與越南的經典美味，創造獨一無二的味覺體驗
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="pixel-card p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 bg-[#D32F2F] pixel-border mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4">巷弄隱藏</h3>
+                    <p class="text-[#2D3748] leading-relaxed">
+                        隱身在三重區忠孝路一段，等待您來發掘這份隱藏的美味
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Highlights -->
+    <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#FAFAFA]">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#2D3748] mb-4">
+                    招牌推薦
+                </h2>
+                <div class="w-24 h-1 bg-[#D32F2F] mx-auto mb-6"></div>
+                <p class="text-lg text-[#2D3748] max-w-2xl mx-auto">
+                    每一道都是精心準備的味覺饗宴
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Menu Item 1 -->
+                <div class="pixel-card overflow-hidden">
+                    <div class="relative h-48 sm:h-64">
+                        <img src="./images/porkrice.webp" 
+                             alt="咖哩雞麵包" 
+                             class="w-full h-full object-cover pixel-icon">
+                        <div class="absolute top-4 right-4 bg-[#D32F2F] text-white px-3 py-1 pixel-border font-black text-xs">
+                            招牌
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-[#2D3748] mb-2">越式豬排飯</h3>
+                        <p class="text-sm text-[#2D3748] mb-4">道地美食，獨特越式風味，吃得飽又能吃得美味</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-[#D32F2F]">NT$ 100</span>
+                            <div class="flex items-center">
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="pixel-card overflow-hidden">
+                    <div class="relative h-48 sm:h-64">
+                        <img src="./images/rawspring.webp" 
+                             alt="生春捲" 
+                             class="w-full h-full object-cover pixel-icon">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-[#2D3748] mb-2">生春捲</h3>
+                        <p class="text-sm text-[#2D3748] mb-4">清爽開胃，新鮮蔬菜與鮮蝦，讓你吃不完，帶著走！</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-[#D32F2F]">NT$ 90</span>
+                            <div class="flex items-center">
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="pixel-card overflow-hidden">
+                    <div class="relative h-48 sm:h-64">
+                        <img src="./images/friedspring.webp" 
+                             alt="炸春捲" 
+                             class="w-full h-full object-cover pixel-icon">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-[#2D3748] mb-2">炸春捲</h3>
+                        <p class="text-sm text-[#2D3748] mb-4">金黃酥脆，闆娘手工，只有今天限定！</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black text-[#D32F2F]">NT$ 100</span>
+                            <div class="flex items-center">
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                                <span class="pixel-star"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Full Menu Link -->
+            <div class="text-center mt-12">
+                <a href="#contact" class="pixel-button bg-[#FFC107] text-[#2D3748] px-8 py-4 font-black text-lg inline-block">
+                    查看完整菜單
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Voting Section -->
+    <section id="vote" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#2D3748] mb-4">
+                    生春捲 VS 炸春捲
+                </h2>
+                <div class="w-24 h-1 bg-[#D32F2F] mx-auto mb-6"></div>
+                <p class="text-lg sm:text-xl text-[#2D3748] font-bold">
+                    大比拚！你是哪一派！？
+                </p>
+            </div>
+            
+            <!-- Voting Container -->
+            <div class="pixel-card p-6 sm:p-8">
+                <!-- Voting Buttons -->
+                <div id="voting-buttons" class="grid sm:grid-cols-2 gap-6 mb-8">
+                    <!-- 生春捲 Option -->
+                    <button 
+                        id="vote-fresh" 
+                        class="vote-option pixel-button bg-white text-[#2D3748] p-6 sm:p-8 hover:bg-[#FFC107] transition-colors"
+                        onclick="vote('fresh')"
+                    >
+                        <div class="mb-4">
+                            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="生春捲" 
+                                 class="w-full h-48 object-cover pixel-border pixel-icon">
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black mb-2">生春捲</h3>
+                        <p class="text-sm sm:text-base mb-4">清爽開胃，新鮮蔬菜與鮮蝦</p>
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-vote-yea text-2xl"></i>
+                        </div>
+                    </button>
+                    
+                    <!-- 炸春捲 Option -->
+                    <button 
+                        id="vote-fried" 
+                        class="vote-option pixel-button bg-white text-[#2D3748] p-6 sm:p-8 hover:bg-[#D32F2F] hover:text-white transition-colors"
+                        onclick="vote('fried')"
+                    >
+                        <div class="mb-4">
+                            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                                 alt="炸春捲" 
+                                 class="w-full h-48 object-cover pixel-border pixel-icon">
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black mb-2">炸春捲</h3>
+                        <p class="text-sm sm:text-base mb-4">酥脆外皮，香氣四溢</p>
+                        <div class="flex items-center justify-center">
+                            <i class="fas fa-vote-yea text-2xl"></i>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Results Display -->
+                <div id="voting-results" class="hidden">
+                    <div class="mb-6">
+                        <h3 class="text-xl sm:text-2xl font-black text-[#2D3748] mb-4 text-center">投票結果</h3>
+                        
+                        <!-- 生春捲 Results -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-black text-[#2D3748]">生春捲</span>
+                                <span id="fresh-votes" class="font-black text-[#D32F2F] text-xl">0</span>
+                            </div>
+                            <div class="w-full bg-gray-200 pixel-border h-8 relative overflow-hidden">
+                                <div id="fresh-bar" class="h-full bg-[#FFC107] transition-all duration-500" style="width: 0%"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span id="fresh-percent" class="text-sm font-black text-[#2D3748]">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 炸春捲 Results -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-black text-[#2D3748]">炸春捲</span>
+                                <span id="fried-votes" class="font-black text-[#D32F2F] text-xl">0</span>
+                            </div>
+                            <div class="w-full bg-gray-200 pixel-border h-8 relative overflow-hidden">
+                                <div id="fried-bar" class="h-full bg-[#D32F2F] transition-all duration-500" style="width: 0%"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span id="fried-percent" class="text-sm font-black text-[#2D3748]">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Total Votes -->
+                        <div class="text-center mt-6">
+                            <p class="text-sm text-gray-600">
+                                總投票數：<span id="total-votes" class="font-black text-[#2D3748]">0</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Change Vote Button -->
+                    <div class="text-center">
+                        <button 
+                            onclick="resetVote()" 
+                            class="pixel-button bg-gray-200 text-[#2D3748] px-6 py-3 font-black text-sm"
+                        >
+                            重新投票
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Thank You Message -->
+                <div id="thank-you" class="hidden text-center">
+                    <div class="pixel-card bg-[#FFC107] p-6 mb-4">
+                        <i class="fas fa-check-circle text-4xl text-white mb-4"></i>
+                        <h3 class="text-2xl font-black text-white mb-2">感謝您的投票！</h3>
+                        <p class="text-white">您的選擇已記錄，結果會即時更新</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 gradient-bg relative overflow-hidden">
+        <div class="pixel-grid absolute inset-0 opacity-20"></div>
+        <div class="container mx-auto max-w-4xl relative z-10 text-center">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-6">
+                準備好品嚐了嗎？
+            </h2>
+            <p class="text-xl sm:text-2xl text-white mb-10 font-medium">
+                週一至週五 07:00 開門<br class="sm:hidden">
+                只收現金，歡迎來電訂購
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="tel:0979737591" class="pixel-button bg-white text-[#D32F2F] px-8 py-4 font-black text-lg w-full sm:w-auto">
+                    <i class="fas fa-phone mr-2"></i>0979 737 591
+                </a>
+                <a href="#contact" class="pixel-button bg-[#2D3748] text-white px-8 py-4 font-black text-lg w-full sm:w-auto">
+                    查看地址
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#2D3748] mb-4">
+                    聯絡我們
+                </h2>
+                <div class="w-24 h-1 bg-[#D32F2F] mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Contact Info -->
+                <div class="pixel-card p-6 sm:p-8">
+                    <h3 class="text-2xl font-black text-[#2D3748] mb-6">營業資訊</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#D32F2F] pixel-border flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-[#2D3748] mb-1">營業時間</h4>
+                                <p class="text-[#2D3748]">週一至週五：07:00 開門</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#FFC107] pixel-border flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-[#2D3748] mb-1">電話</h4>
+                                <a href="tel:0979737591" class="text-[#D32F2F] hover:underline font-bold">0979 737 591</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#D32F2F] pixel-border flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-[#2D3748] mb-1">地址</h4>
+                                <p class="text-[#2D3748]">新北市三重區忠孝路一段68號</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#FFC107] pixel-border flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-money-bill-wave text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-[#2D3748] mb-1">付款方式</h4>
+                                <p class="text-[#2D3748]">只收現金</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="pixel-card overflow-hidden">
+                    <div class="aspect-video w-full">
+                        <iframe 
+                            src="https://www.google.com/maps?q=新北市三重區忠孝路一段68號&output=embed"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full h-full">
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-[#2D3748] text-center font-medium">
+                            <i class="fas fa-map-marker-alt text-[#D32F2F] mr-2"></i>
+                            新北市三重區忠孝路一段68號
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-[#2D3748] text-white py-12 px-6">
+        <div class="container mx-auto max-w-6xl text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-[#D32F2F] pixel-border flex items-center justify-center">
+                    <span class="pixel-font text-xs">台</span>
+                </div>
+                <h3 class="text-xl font-black">台越小吃店</h3>
+            </div>
+            <p class="text-gray-400 mb-6">台灣味的越南小吃 | Google 4.9 顆星</p>
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <span class="pixel-star"></span>
+                <span class="pixel-star"></span>
+                <span class="pixel-star"></span>
+                <span class="pixel-star"></span>
+                <span class="pixel-star"></span>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2024 台越小吃店. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- Scripts -->
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCPQ022HYgy3h7loKJxCFYjbaGywQLnhzU",
+            authDomain: "taiyue-voting.firebaseapp.com",
+            databaseURL: "https://taiyue-voting-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "taiyue-voting",
+            storageBucket: "taiyue-voting.firebasestorage.app",
+            messagingSenderId: "326380041790",
+            appId: "1:326380041790:web:71b006900e45e0ec7f836f"
+        };
+        
+        // Initialize Firebase (only if config is valid)
+        let database = null;
+        if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+            firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+        }
+        
+        // Voting Functions
+        function getVoteId() {
+            let voteId = localStorage.getItem('voteId');
+            if (!voteId) {
+                voteId = 'vote_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('voteId', voteId);
+            }
+            return voteId;
+        }
+        
+        function hasVoted() {
+            return localStorage.getItem('hasVoted') === 'true';
+        }
+        
+        function setVoted(choice) {
+            localStorage.setItem('hasVoted', 'true');
+            localStorage.setItem('voteChoice', choice);
+        }
+        
+        function vote(choice) {
+            if (hasVoted()) {
+                alert('您已經投過票了！可以點擊「重新投票」來更改您的選擇。');
+                return;
+            }
+            
+            if (!database) {
+                // Fallback: 使用 localStorage 作為備用方案（僅本地可見）
+                alert('Firebase 未配置，投票功能將僅在本地顯示。\n\n請在 landing.html 中配置 Firebase 以啟用實時投票功能。');
+                const localVotes = JSON.parse(localStorage.getItem('localVotes') || '{"fresh": 0, "fried": 0}');
+                localVotes[choice]++;
+                localStorage.setItem('localVotes', JSON.stringify(localVotes));
+                updateResults(localVotes.fresh, localVotes.fried);
+                setVoted(choice);
+                showThankYou();
+                return;
+            }
+            
+            // 使用 Firebase 記錄投票
+            const voteId = getVoteId();
+            const voteRef = database.ref('votes/' + voteId);
+            
+            voteRef.set({
+                choice: choice,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            }).then(() => {
+                setVoted(choice);
+                showThankYou();
+            }).catch((error) => {
+                console.error('投票失敗:', error);
+                alert('投票失敗，請稍後再試。');
+            });
+        }
+        
+        function resetVote() {
+            if (!confirm('確定要重新投票嗎？')) {
+                return;
+            }
+            
+            localStorage.removeItem('hasVoted');
+            localStorage.removeItem('voteChoice');
+            localStorage.removeItem('voteId');
+            
+            document.getElementById('voting-buttons').classList.remove('hidden');
+            document.getElementById('voting-results').classList.add('hidden');
+            document.getElementById('thank-you').classList.add('hidden');
+        }
+        
+        function showThankYou() {
+            document.getElementById('voting-buttons').classList.add('hidden');
+            document.getElementById('voting-results').classList.remove('hidden');
+            document.getElementById('thank-you').classList.remove('hidden');
+        }
+        
+        function updateResults(freshCount, friedCount) {
+            const total = freshCount + friedCount;
+            const freshPercent = total > 0 ? Math.round((freshCount / total) * 100) : 0;
+            const friedPercent = total > 0 ? Math.round((friedCount / total) * 100) : 0;
+            
+            document.getElementById('fresh-votes').textContent = freshCount;
+            document.getElementById('fried-votes').textContent = friedCount;
+            document.getElementById('total-votes').textContent = total;
+            document.getElementById('fresh-percent').textContent = freshPercent + '%';
+            document.getElementById('fried-percent').textContent = friedPercent + '%';
+            document.getElementById('fresh-bar').style.width = freshPercent + '%';
+            document.getElementById('fried-bar').style.width = friedPercent + '%';
+        }
+        
+        // Listen for real-time vote updates
+        if (database) {
+            const votesRef = database.ref('votes');
+            
+            votesRef.on('value', (snapshot) => {
+                const votes = snapshot.val();
+                let freshCount = 0;
+                let friedCount = 0;
+                
+                if (votes) {
+                    Object.keys(votes).forEach((key) => {
+                        const vote = votes[key];
+                        if (vote.choice === 'fresh') {
+                            freshCount++;
+                        } else if (vote.choice === 'fried') {
+                            friedCount++;
+                        }
+                    });
+                }
+                
+                updateResults(freshCount, friedCount);
+                
+                // Show results if user has voted
+                if (hasVoted()) {
+                    showThankYou();
+                }
+            });
+        } else {
+            // Fallback: 顯示本地投票結果
+            const localVotes = JSON.parse(localStorage.getItem('localVotes') || '{"fresh": 0, "fried": 0}');
+            updateResults(localVotes.fresh, localVotes.fried);
+            
+            if (hasVoted()) {
+                showThankYou();
+            }
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                // Add mobile menu functionality if needed
+                alert('請使用導航連結或直接撥打電話：0979 737 591');
+            });
+        }
+        
+        // Add pixel art effect to images
+        document.querySelectorAll('img').forEach(img => {
+            img.style.imageRendering = 'pixelated';
+            img.style.imageRendering = '-moz-crisp-edges';
+            img.style.imageRendering = 'crisp-edges';
+        });
+    </script>
+</body>
+</html>
